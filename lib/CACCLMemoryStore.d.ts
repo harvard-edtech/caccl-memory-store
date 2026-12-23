@@ -4,6 +4,7 @@ declare class CACCLMemoryStore implements CACCLStore {
     private primaryStore;
     private secondaryStore;
     private mutex;
+    private swapIntervalMs;
     /**
      * Create a new memory store instance
      * @author Gabe Abrams
@@ -11,6 +12,14 @@ declare class CACCLMemoryStore implements CACCLStore {
      *   keep entries
      */
     constructor(minLifespanSec: number);
+    /**
+     * Rotate the stores after a delay, then keep rotating once per lifespan.
+     *   Timers can't wait longer than MAX_TIMER_MS (a longer delay fires right
+     *   away), so long delays are split into several timers
+     * @author Yuen Ler Chow
+     * @param msUntilRotation the number of milliseconds until the next rotation
+     */
+    private scheduleRotation;
     /**
      * Rotate primary store and secondary store
      * @author Gabe Abrams
